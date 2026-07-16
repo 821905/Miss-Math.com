@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Miss Math | Online Math Educator</title>
+<meta name="description" content="Andleeb Shah, BS Mathematics — friendly online math classes in Algebra, Trigonometry and Calculus for school & college students.">
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<!-- Tailwind CDN -->
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          ink: '#16233F',
+          chalk: '#16233F',
+          ivory: '#EAF2FB',
+          teal: { DEFAULT:'#2F8F82', dark:'#226A61', 50:'#EEF6F5' },
+          gold: { DEFAULT:'#E0A63C', dark:'#C08A24' },
+          rose: '#C97B84'
+        },
+        fontFamily: {
+          display: ['Fraunces','serif'],
+          sans: ['Plus Jakarta Sans','sans-serif'],
+          mono: ['JetBrains Mono','monospace']
+        }
+      }
+    }
+  }
+</script>
+
+<!-- ============ INLINE CSS ============ -->
+<style>
+  :root{
+    --ink:        #16233F;
+    --chalk:      #16233F;
+    --chalk-line: rgba(147,181,214,0.25);
+    --teal:       #2F8F82;
+    --teal-dark:  #226A61;
+    --gold:       #E0A63C;
+    --ink-70:     rgba(22,35,63,0.7);
+    --ivory:      #EAF2FB;
+  }
+  *{ box-sizing:border-box; }
+  html{ scroll-behavior:smooth; }
+  body{
+    background-color:var(--chalk);
+    color:var(--ink);
+    font-family:'Plus Jakarta Sans', sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  .font-display{ font-family:'Fraunces', serif; }
+  .font-mono{ font-family:'JetBrains Mono', monospace; }
+
+  /* graph-paper texture (signature) */
+  .grid-paper{
+    background-image:
+      linear-gradient(var(--chalk-line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--chalk-line) 1px, transparent 1px);
+    background-size: 28px 28px;
+    background-position: -1px -1px;
+  }
+  .grid-paper-fade{ position:relative; }
+  .grid-paper-fade::after{
+    content:""; position:absolute; inset:0;
+    background:linear-gradient(180deg, rgba(22,35,63,0) 0%, var(--chalk) 92%);
+    pointer-events:none;
+  }
+
+  .ink-underline{ position:relative; display:inline-block; }
+  .ink-underline::after{
+    content:""; position:absolute; left:-2%; right:-2%; bottom:-0.08em;
+    height:0.32em; background:var(--gold); opacity:0.55; border-radius:2px;
+    z-index:-1; transform:rotate(-0.6deg);
+  }
+
+  .nav-link{ position:relative; color:var(--ivory); transition:color .2s ease; cursor:pointer; }
+  .nav-link::after{
+    content:""; position:absolute; left:0; bottom:-4px; width:0; height:2px;
+    background:var(--teal); transition:width .25s ease;
+  }
+  .nav-link:hover{ color:var(--teal); }
+  .nav-link:hover::after{ width:100%; }
+  .nav-link.active{ color:var(--teal); font-weight:600; }
+  .nav-link.active::after{ width:100%; }
+
+  .btn-primary{
+    background:var(--teal); color:var(--ivory);
+    transition:transform .2s ease, background .2s ease, box-shadow .2s ease;
+    box-shadow:0 6px 18px -6px rgba(47,143,130,0.55);
+  }
+  .btn-primary:hover{
+    background:var(--teal-dark); transform:translateY(-2px);
+    box-shadow:0 10px 22px -6px rgba(47,143,130,0.6);
+  }
+  .btn-outline{ border:1.5px solid var(--ivory); color:var(--ivory); transition:all .2s ease; }
+  .btn-outline:hover{ background:var(--ivory); color:var(--ink); }
+
+  .chalkboard{
+    background:radial-gradient(120% 140% at 20% 10%, #223759 0%, #16233F 55%, #101B33 100%);
+    border-radius:1.25rem;
+    box-shadow:0 30px 60px -20px rgba(16,27,51,0.55), inset 0 0 0 8px rgba(255,255,255,0.03), 0 0 0 1px rgba(255,255,255,0.08);
+    position:relative; overflow:hidden;
+  }
+  .chalkboard::before{
+    content:""; position:absolute; inset:0;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.035) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.035) 1px, transparent 1px);
+    background-size:22px 22px; pointer-events:none;
+  }
+  .chalk-text{ color:#F2EFE4; text-shadow:0 0 1px rgba(255,255,255,0.25); }
+  .chalk-caret{ display:inline-block; width:2px; margin-left:2px; background:#E0A63C; animation:caret-blink 0.9s steps(1) infinite; }
+  @keyframes caret-blink{ 0%,49%{opacity:1;} 50%,100%{opacity:0;} }
+
+  .photo-frame{
+    position:relative; border-radius:1.5rem; overflow:hidden;
+    background:linear-gradient(155deg, #DDE9E6 0%, #EFE6D2 100%);
+    display:flex; align-items:center; justify-content:center;
+    border:3px solid var(--chalk);
+    box-shadow:0 18px 34px -14px rgba(22,35,63,0.35);
+  }
+  .photo-frame img{ width:100%; height:100%; object-fit:cover; display:block; }
+  .photo-frame .placeholder-hint{
+    position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center;
+    gap:0.5rem; color:var(--ink-70); padding:1rem; text-align:center;
+  }
+  .accent-dot{ position:absolute; border-radius:9999px; }
+
+  .reveal{ opacity:0; transform:translateY(18px); transition:opacity .6s ease, transform .6s ease; }
+  .reveal.is-visible{ opacity:1; transform:translateY(0); }
+
+  .star{ color:var(--gold); }
+  .review-card{ background:#fff; border:1px solid var(--chalk-line); transition:transform .25s ease, box-shadow .25s ease; }
+  .review-card:hover{ transform:translateY(-4px); box-shadow:0 20px 30px -18px rgba(22,35,63,0.25); }
+
+  .social-icon{
+    width:44px; height:44px; display:flex; align-items:center; justify-content:center;
+    border-radius:9999px; background:var(--teal); color:var(--ivory);
+    transition:transform .2s ease, background .2s ease;
+  }
+  .social-icon:hover{ transform:translateY(-3px); background:var(--ivory); color:var(--ink); }
+  .social-icon svg{ width:20px; height:20px; fill:currentColor; }
+
+  #mobile-menu{ max-height:0; overflow:hidden; transition:max-height .35s ease; }
+  #mobile-menu.open{ max-height:400px; }
+
+  .form-input{ border:1.5px solid var(--chalk-line); background:#fff; transition:border-color .2s ease, box-shadow .2s ease; }
+  .form-input:focus{ outline:none; border-color:var(--teal); box-shadow:0 0 0 3px rgba(47,143,130,0.15); }
+
+  .section-eyebrow{ letter-spacing:0.14em; text-transform:uppercase; font-size:0.75rem; font-weight:600; color:var(--teal); }
+
+  @media (prefers-reduced-motion: reduce){
+    .reveal{ transition:none; opacity:1; transform:none; }
+    .chalk-caret{ animation:none; }
+    html{ scroll-behavior:auto; }
+  }
+</style>
+</head>
+<body class="antialiased">
+
+  <!-- ============ NAVBAR ============ -->
+  <header id="site-nav" class="sticky top-0 z-50 bg-chalk/90 backdrop-blur border-b border-white/10 transition-shadow">
+    <div class="max-w-6xl mx-auto px-5 md:px-8">
+      <div class="flex items-center justify-between h-18 py-3">
+        <a href="#home" class="flex items-center gap-2">
+          <span class="font-display text-2xl font-semibold text-ivory">Miss Math<span class="text-teal">.</span></span>
+          <span class="hidden sm:inline text-xs font-mono text-ivory/50 border-l border-ivory/15 pl-2">BS Math</span>
+        </a>
+
+        <nav class="hidden md:flex items-center gap-8 font-medium text-sm">
+          <a href="#home" class="nav-link active" data-section="home">Home</a>
+          <a href="#about" class="nav-link" data-section="about">About</a>
+          <a href="#reviews" class="nav-link" data-section="reviews">Student Reviews</a>
+          <a href="#contact" class="nav-link" data-section="contact">Contact</a>
+        </nav>
+
+        <a href="#contact" class="hidden md:inline-flex btn-primary rounded-full px-5 py-2.5 text-sm font-semibold">Book a Free Trial</a>
+
+        <button id="menu-btn" aria-label="Toggle menu" class="md:hidden p-2 -mr-2 text-ivory">
+          <svg id="icon-open" class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+          <svg id="icon-close" class="w-7 h-7 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <div id="mobile-menu" class="md:hidden">
+        <nav class="flex flex-col gap-1 pb-5 font-medium text-sm">
+          <a href="#home" class="nav-link active py-2" data-section="home">Home</a>
+          <a href="#about" class="nav-link py-2" data-section="about">About</a>
+          <a href="#reviews" class="nav-link py-2" data-section="reviews">Student Reviews</a>
+          <a href="#contact" class="nav-link py-2" data-section="contact">Contact</a>
+          <a href="#contact" class="btn-primary rounded-full px-5 py-2.5 text-center font-semibold mt-2">Book a Free Trial</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============ HOME / HERO ============ -->
+  <section id="home" class="relative grid-paper grid-paper-fade overflow-hidden scroll-mt-20">
+    <div class="max-w-6xl mx-auto px-5 md:px-8 pt-14 pb-24 md:pt-20 md:pb-32 relative">
+      <div class="grid md:grid-cols-2 gap-14 items-center">
+
+        <!-- Left: copy + typewriter chalkboard -->
+        <div class="reveal">
+          <p class="section-eyebrow mb-4">Online Math Educator &middot; BS Mathematics</p>
+          <h1 class="font-display text-4xl sm:text-5xl lg:text-[3.4rem] leading-[1.08] font-semibold text-ivory">
+            Hi, I'm Miss Math —<br>
+            I teach math like it's <span class="ink-underline">a story,</span><br>
+            not a struggle.
+          </h1>
+          <p class="mt-6 text-ivory/75 text-lg max-w-md">
+            
+Expert LMS management, assignments, quizzes, GDBs, and personalized online classes for university mathematics students — delivered with clear guidance, easy-to-understand explanations, dedicated academic support, and a commitment to helping students succeed with confidence.
+
+          </p>
+
+          <div class="mt-8 flex flex-wrap gap-4">
+            <a href="#contact" class="btn-primary rounded-full px-7 py-3.5 font-semibold">Book a Free Trial Class</a>
+            <a href="#about" class="btn-outline rounded-full px-7 py-3.5 font-semibold">Meet Miss Math</a>
+          </div>
+
+          <!-- Chalkboard typewriter -->
+          <div class="chalkboard mt-10 px-6 py-5 max-w-md">
+            <div class="relative flex items-center gap-2 text-xs font-mono text-white/40 mb-3">
+              <span class="w-2.5 h-2.5 rounded-full bg-rose/70"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-gold/70"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-teal/70"></span>
+              <span class="ml-2">todays-lesson.txt</span>
+            </div>
+            <p class="relative font-mono chalk-text text-base sm:text-lg min-h-[2.5rem]">
+              <span id="typewriter"></span><span class="chalk-caret">&nbsp;</span>
+            </p>
+          </div>
+        </div>
+
+        <!-- Right: main photo -->
+          <div class="relative reveal" style="transition-delay:.1s">
+  <div class="relative max-w-md mx-auto">
+
+    <div class="photo-frame aspect-[4/5] w-[72%] ml-auto">
+      <img
+        src="img/modern-muslim-woman-hijab.avif"
+        alt="Andleeb"
+        class="w-full h-full object-cover rounded-lg"
+      >
+    </div>
+
+  </div>
+</div> 
+
+
+            <div class="accent-dot w-16 h-16 bg-gold/25 -top-6 -right-4"></div>
+            <div class="accent-dot w-10 h-10 bg-teal/25 bottom-16 -right-6"></div>
+            <div class="hidden sm:flex items-center gap-2 absolute -top-5 left-4 bg-white shadow-lg rounded-2xl px-4 py-2.5 border border-ink/5">
+              <span class="text-teal text-lg">✓</span>
+              <span class="text-xs font-semibold text-ink/80">4+ years teaching online</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TRUST STRIP ============ -->
+  <section class="border-y border-black/5 bg-white">
+    <div class="max-w-6xl mx-auto px-5 md:px-8 py-8 grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+      <div class="reveal">
+        <p class="font-display text-3xl font-semibold text-ink">4+ <span class="text-teal text-xl">yrs</span></p>
+        <p class="text-xs text-ink/60 mt-1 uppercase tracking-wide">Online Teaching</p>
+      </div>
+      <div class="reveal" style="transition-delay:.05s">
+        <p class="font-display text-3xl font-semibold text-ink">150+</p>
+        <p class="text-xs text-ink/60 mt-1 uppercase tracking-wide">Students Taught</p>
+      </div>
+      <div class="reveal" style="transition-delay:.1s">
+        <p class="font-display text-3xl font-semibold text-ink">4.9<span class="text-gold">★</span></p>
+        <p class="text-xs text-ink/60 mt-1 uppercase tracking-wide">Average Rating</p>
+      </div>
+      <div class="reveal" style="transition-delay:.15s">
+        <p class="font-display text-3xl font-semibold text-ink">BS</p>
+        <p class="text-xs text-ink/60 mt-1 uppercase tracking-wide">Mathematics</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SUBJECTS ============ -->
+  <section class="max-w-6xl mx-auto px-5 md:px-8 py-20 md:py-28">
+    <div class="max-w-xl reveal">
+      <p class="section-eyebrow mb-3">What I teach</p>
+      <h2 class="font-display text-3xl md:text-4xl font-semibold text-ivory">Every topic, explained step by step.</h2>
+      <p class="mt-4 text-ivory/75">From foundational arithmetic to advanced calculus — lessons are paced to how each student actually learns.</p>
+    </div>
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 mt-12">
+      <div class="reveal p-7 rounded-2xl bg-white border border-black/5 hover:shadow-xl transition-shadow">
+        <div class="w-11 h-11 rounded-xl bg-teal-50 flex items-center justify-center font-mono text-teal font-semibold">x²</div>
+        <h3 class="font-display text-xl font-semibold mt-5">Algebra</h3>
+        <p class="text-sm text-ink/65 mt-2">Equations, functions and factoring, built on strong fundamentals.</p>
+      </div>
+      <div class="reveal p-7 rounded-2xl bg-white border border-black/5 hover:shadow-xl transition-shadow" style="transition-delay:.05s">
+        <div class="w-11 h-11 rounded-xl bg-teal-50 flex items-center justify-center font-mono text-teal font-semibold">∠θ</div>
+        <h3 class="font-display text-xl font-semibold mt-5">Trigonometry</h3>
+        <p class="text-sm text-ink/65 mt-2">Identities and triangles made visual, so they finally make sense.</p>
+      </div>
+      <div class="reveal p-7 rounded-2xl bg-white border border-black/5 hover:shadow-xl transition-shadow" style="transition-delay:.1s">
+        <div class="w-11 h-11 rounded-xl bg-teal-50 flex items-center justify-center font-mono text-teal font-semibold">∫dx</div>
+        <h3 class="font-display text-xl font-semibold mt-5">Calculus</h3>
+        <p class="text-sm text-ink/65 mt-2">Limits, derivatives and integrals — taught with real intuition.</p>
+      </div>
+      <div class="reveal p-7 rounded-2xl bg-white border border-black/5 hover:shadow-xl transition-shadow" style="transition-delay:.15s">
+        <div class="w-11 h-11 rounded-xl bg-teal-50 flex items-center justify-center font-mono text-teal font-semibold">Σ</div>
+        <h3 class="font-display text-xl font-semibold mt-5">Statistics</h3>
+        <p class="text-sm text-ink/65 mt-2">Probability and data analysis for school and college courses.</p>
+      </div>
+      <div class="reveal p-7 rounded-2xl bg-white border border-black/5 hover:shadow-xl transition-shadow" style="transition-delay:.2s">
+        <div class="w-11 h-11 rounded-xl bg-teal-50 flex items-center justify-center font-mono text-teal font-semibold">π</div>
+        <h3 class="font-display text-xl font-semibold mt-5">Geometry</h3>
+        <p class="text-sm text-ink/65 mt-2">Shapes, proofs and spatial reasoning, step by step.</p>
+      </div>
+      <div class="reveal p-7 rounded-2xl bg-white border border-black/5 hover:shadow-xl transition-shadow" style="transition-delay:.25s">
+        <div class="w-11 h-11 rounded-xl bg-teal-50 flex items-center justify-center font-mono text-teal font-semibold">✎</div>
+        <h3 class="font-display text-xl font-semibold mt-5">Exam Prep</h3>
+        <p class="text-sm text-ink/65 mt-2">Board and entry-test focused revision with timed practice.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ABOUT ============ -->
+  <section id="about" class="bg-white border-y border-black/5 scroll-mt-20">
+    <div class="max-w-6xl mx-auto px-5 md:px-8 py-20 md:py-24">
+      <p class="section-eyebrow mb-3 reveal text-center md:text-left">About Me</p>
+      <h2 class="font-display text-3xl md:text-4xl font-semibold text-ink max-w-xl reveal text-center md:text-left mx-auto md:mx-0">
+        The person behind the <span class="ink-underline">whiteboard.</span>
+      </h2>
+
+      <div class="grid md:grid-cols-2 gap-14 items-center mt-12">
+
+        <!-- two photos -->
+        <div class="relative reveal order-2 md:order-1">
+          <div class="grid grid-cols-2 gap-5">
+            <div class="photo-frame aspect-[3/4] mt-10">
+               <img
+        src="img/young-pretty-modern-muslim-woman-hijab-working.avif"
+        alt="Andleeb"
+        class="w-full h-full object-cover rounded-lg"
+      >
+            </div>
+             
+          </div>
+          <div class="accent-dot w-14 h-14 bg-gold/25 -top-4 -left-4"></div>
+        </div>
+
+        <!-- bio -->
+        <div class="reveal order-1 md:order-2">
+          <h3 class="font-display text-2xl font-semibold text-ink">Hi, I'm Miss Math.</h3>
+          <p class="mt-5 text-ink/70 leading-relaxed">
+            I hold a <strong class="text-ink">BS in Mathematics</strong> 
+
+I provide personalized online Mathematics classes for university students, helping them build a strong understanding of mathematical concepts through clear explanations, step-by-step guidance, and interactive learning. Every session is designed to match each student's learning pace and academic goals.**
+
+
+          </p>
+          <p class="mt-4 text-ink/70 leading-relaxed">
+               Alongside teaching, I also offer professional LMS support, including assignment assistance, quizzes, GDBs, and complete Learning Management System handling. My focus is on delivering accurate, reliable, and timely academic support to help students stay on track and achieve better results with confidence.**
+
+          </p>
+
+          <div class="mt-8 grid grid-cols-2 gap-4">
+            <div class="p-4 rounded-xl grid-paper border border-black/5">
+              <p class="text-xs uppercase tracking-wide text-ink/50">Qualification</p>
+              <p class="font-display text-lg font-semibold text-ink mt-1">BS Mathematics</p>
+            </div>
+            <div class="p-4 rounded-xl grid-paper border border-black/5">
+              <p class="text-xs uppercase tracking-wide text-ink/50">Experience</p>
+              <p class="font-display text-lg font-semibold text-ink mt-1">4+ Years Online</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- teaching philosophy -->
+      <div class="mt-20">
+        <p class="section-eyebrow mb-3 reveal">How I teach</p>
+        <h3 class="font-display text-2xl md:text-3xl font-semibold text-ink max-w-xl reveal">
+          Three principles behind every lesson.
+        </h3>
+        <div class="grid sm:grid-cols-3 gap-6 mt-10">
+          <div class="reveal p-7 rounded-2xl grid-paper border border-black/5">
+            <span class="font-mono text-teal font-semibold">01</span>
+            <h4 class="font-display text-xl font-semibold mt-3">Academic LMS Support</h4>
+            <p class="text-sm text-ink/65 mt-2">From LMS management to assignments, quizzes, and GDBs, every task is handled with accuracy, professionalism, and a commitment to your academic success.</p>
+          </div>
+          <div class="reveal p-7 rounded-2xl grid-paper border border-black/5" style="transition-delay:.05s">
+            <span class="font-mono text-teal font-semibold">02</span>
+            <h4 class="font-display text-xl font-semibold mt-3">University Mathematics Classes</h4>
+            <p class="text-sm text-ink/65 mt-2"> Live one-on-one Mathematics classes on Zoom, focused on building strong concepts through clear explanations, personalized learning, and dedicated academic guidance.</p>
+          </div>
+          <div class="reveal p-7 rounded-2xl grid-paper border border-black/5" style="transition-delay:.1s">
+            <span class="font-mono text-teal font-semibold">03</span>
+            <h4 class="font-display text-xl font-semibold mt-3">No judgement, ever</h4>
+            <p class="text-sm text-ink/65 mt-2">Questions are always welcome, no matter how many times you need to ask them.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ STUDENT REVIEWS ============ -->
+  <section id="reviews" class="grid-paper grid-paper-fade scroll-mt-20">
+    <div class="max-w-6xl mx-auto px-5 md:px-8 py-20 md:py-24">
+      <div class="text-center max-w-2xl mx-auto">
+        <p class="section-eyebrow mb-3 reveal">Student Reviews</p>
+        <h2 class="font-display text-3xl md:text-4xl font-semibold text-ivory reveal">
+          Real feedback from real <span class="ink-underline">students.</span>
+        </h2>
+        <div class="flex items-center justify-center gap-2 mt-6 reveal">
+          <span class="star text-xl">★★★★★</span>
+          <span class="text-sm text-ivory/70 font-medium">4.9 out of 5 — based on 60+ reviews</span>
+        </div>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 mt-12">
+
+        <div class="review-card reveal rounded-2xl p-7">
+          <div class="star mb-3">★★★★★</div>
+          <p class="text-ink/75 text-sm leading-relaxed">"I used to dread calculus. Miss Math broke every concept into small, simple pieces — my grades genuinely turned around in one semester."</p>
+          <div class="flex items-center gap-3 mt-6">
+            <div class="w-10 h-10 rounded-full bg-teal-50 flex items-center justify-center font-display font-semibold text-teal-dark">H</div>
+            <div>
+              <p class="text-sm font-semibold text-ink">Hamza A.</p>
+              <p class="text-xs text-ink/50">Grade 11 Student</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="review-card reveal rounded-2xl p-7" style="transition-delay:.05s">
+          <div class="star mb-3">★★★★★</div>
+          <p class="text-ink/75 text-sm leading-relaxed">"As a parent, what I appreciate most is her patience. My daughter actually looks forward to her math classes now — that alone says a lot."</p>
+          <div class="flex items-center gap-3 mt-6">
+            <div class="w-10 h-10 rounded-full bg-teal-50 flex items-center justify-center font-display font-semibold text-teal-dark">S</div>
+            <div>
+              <p class="text-sm font-semibold text-ink">Sana R.</p>
+              <p class="text-xs text-ink/50">Parent</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="review-card reveal rounded-2xl p-7" style="transition-delay:.1s">
+          <div class="star mb-3">★★★★★</div>
+          <p class="text-ink/75 text-sm leading-relaxed">"Trigonometry finally makes sense! The way she explains things with real examples instead of just formulas made all the difference for me."</p>
+          <div class="flex items-center gap-3 mt-6">
+            <div class="w-10 h-10 rounded-full bg-teal-50 flex items-center justify-center font-display font-semibold text-teal-dark">A</div>
+            <div>
+              <p class="text-sm font-semibold text-ink">Ali K.</p>
+              <p class="text-xs text-ink/50">Grade 10 Student</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="review-card reveal rounded-2xl p-7" style="transition-delay:.15s">
+          <div class="star mb-3">★★★★★</div>
+          <p class="text-ink/75 text-sm leading-relaxed">"I was preparing for my entry test and running out of time. Miss Math focused revision plan helped me cover everything without panic."</p>
+          <div class="flex items-center gap-3 mt-6">
+            <div class="w-10 h-10 rounded-full bg-teal-50 flex items-center justify-center font-display font-semibold text-teal-dark">Z</div>
+            <div>
+              <p class="text-sm font-semibold text-ink">Zara M.</p>
+              <p class="text-xs text-ink/50">Entry-Test Candidate</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="review-card reveal rounded-2xl p-7" style="transition-delay:.2s">
+          <div class="star mb-3">★★★★★</div>
+          <p class="text-ink/75 text-sm leading-relaxed">"Clear explanations, always on time, and genuinely invested in whether I understood the topic — not just whether I finished the homework."</p>
+          <div class="flex items-center gap-3 mt-6">
+            <div class="w-10 h-10 rounded-full bg-teal-50 flex items-center justify-center font-display font-semibold text-teal-dark">B</div>
+            <div>
+              <p class="text-sm font-semibold text-ink">Bilal T.</p>
+              <p class="text-xs text-ink/50">College Student</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="review-card reveal rounded-2xl p-7" style="transition-delay:.25s">
+          <div class="star mb-3">★★★★★</div>
+          <p class="text-ink/75 text-sm leading-relaxed">"My son went from failing statistics to scoring an A-. The one-on-one online format meant he could ask anything without feeling embarrassed."</p>
+          <div class="flex items-center gap-3 mt-6">
+            <div class="w-10 h-10 rounded-full bg-teal-50 flex items-center justify-center font-display font-semibold text-teal-dark">F</div>
+            <div>
+              <p class="text-sm font-semibold text-ink">Faisal N.</p>
+              <p class="text-xs text-ink/50">Parent</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CONTACT ============ -->
+  <section id="contact" class="bg-white border-t border-black/5 scroll-mt-20">
+    <div class="max-w-6xl mx-auto px-5 md:px-8 py-20 md:py-24">
+      <div class="text-center max-w-2xl mx-auto">
+        <p class="section-eyebrow mb-3 reveal">Get In Touch</p>
+        <h2 class="font-display text-3xl md:text-4xl font-semibold text-ink reveal">
+          Let's talk about your <span class="ink-underline">next math class.</span>
+        </h2>
+        <p class="mt-4 text-ink/70 reveal">Send a message, or reach out directly — I usually reply within a day.</p>
+      </div>
+
+      <div class="grid lg:grid-cols-5 gap-10 mt-12">
+
+        <!-- Form -->
+        <div class="lg:col-span-3 reveal grid-paper rounded-2xl p-6 sm:p-10 border border-black/5">
+          <h3 class="font-display text-2xl font-semibold text-ink mb-1">Send a message</h3>
+          <p class="text-sm text-ink/60 mb-6">Fields marked * are required.</p>
+
+          <form action="https://formspree.io/f/xnjenwee" method="POST" id="contact-form" novalidate>
+            <div class="grid sm:grid-cols-2 gap-5">
+              <div>
+                <label for="field-name" class="block text-sm font-medium text-ink/80 mb-1.5">Your name *</label>
+                <input type="text" id="field-name" name="name" required
+                  class="form-input w-full rounded-lg px-4 py-3 text-sm" placeholder="e.g. Hamza Ahmed">
+              </div>
+              <div>
+                <label for="field-email" class="block text-sm font-medium text-ink/80 mb-1.5">Email address *</label>
+                <input type="email" id="field-email" name="email" required
+                  class="form-input w-full rounded-lg px-4 py-3 text-sm" placeholder="you@example.com">
+              </div>
+            </div>
+
+            <div class="mt-5">
+              <label for="field-grade" class="block text-sm font-medium text-ink/80 mb-1.5">Grade / level <span class="text-ink/40 font-normal">(optional)</span></label>
+              <input type="text" id="field-grade" name="grade"
+                class="form-input w-full rounded-lg px-4 py-3 text-sm" placeholder="e.g. Grade 10, A-Levels, BS 1st year">
+            </div>
+
+            <div class="mt-5">
+              <label for="field-message" class="block text-sm font-medium text-ink/80 mb-1.5">Message *</label>
+              <textarea id="field-message" name="message" rows="5" required
+                class="form-input w-full rounded-lg px-4 py-3 text-sm resize-none" placeholder="Tell me a bit about what you'd like help with..."></textarea>
+            </div>
+
+            <button type="submit" class="btn-primary rounded-full px-8 py-3.5 font-semibold mt-6 w-full sm:w-auto">
+              Send Message
+            </button>
+
+            <div id="form-status" class="hidden"></div>
+          </form>
+        </div>
+
+        <!-- Direct contact + socials -->
+        <div class="lg:col-span-2 reveal space-y-6" style="transition-delay:.1s">
+
+          <div class="bg-white border border-black/5 rounded-2xl p-8">
+            <p class="text-xs uppercase tracking-wide text-ink/50 font-semibold mb-4">Connect on social</p>
+            <div class="flex gap-3">
+              <a href="https://wa.me/000000000000" target="_blank" rel="noopener" aria-label="WhatsApp" class="social-icon"><svg viewBox="0 0 24 24"><path d="M17.6 6.32A7.85 7.85 0 0012.05 4a7.94 7.94 0 00-6.9 11.9L4 20l4.2-1.1a7.9 7.9 0 003.85 1h.01a7.94 7.94 0 007.94-7.94 7.85 7.85 0 00-2.4-5.64zm-5.55 12.2h-.01a6.6 6.6 0 01-3.36-.92l-.24-.14-2.5.65.67-2.44-.16-.25a6.6 6.6 0 01-1.01-3.51 6.6 6.6 0 0111.27-4.67 6.55 6.55 0 011.94 4.67 6.6 6.6 0 01-6.6 6.61zm3.62-4.95c-.2-.1-1.17-.58-1.35-.64-.18-.07-.31-.1-.44.1-.13.2-.5.64-.62.77-.11.13-.23.14-.42.05a5.4 5.4 0 01-1.6-.99 6 6 0 01-1.1-1.37c-.12-.2 0-.3.09-.4.09-.1.2-.23.3-.35.1-.12.13-.2.2-.33.07-.13.03-.25-.02-.35-.05-.1-.44-1.06-.6-1.45-.16-.38-.32-.33-.44-.34h-.38c-.13 0-.34.05-.52.25-.18.2-.68.66-.68 1.6 0 .95.7 1.87.79 2 .1.13 1.37 2.1 3.33 2.94.47.2.83.32 1.11.42.47.15.9.13 1.24.08.38-.06 1.17-.48 1.33-.94.17-.46.17-.86.12-.94-.05-.08-.18-.13-.38-.23z"/></svg></a>
+              <a href="https://youtube.com/@eduversemath?si=n6s6y4S3EUNLKB9A" target="_blank" rel="noopener" aria-label="YouTube" class="social-icon">
+  <svg viewBox="0 0 24 24">
+    <path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.6 15.5v-7l6.2 3.5-6.2 3.5z"/>
+  </svg>
+</a>
+             </div>
+            <p class="text-sm text-ink/60 mt-5">Prefer messaging? WhatsApp is usually the quickest way to get a same-day reply.</p>
+          </div>
+
+          <div class="bg-teal-50 rounded-2xl p-8 border border-teal/10">
+            <p class="text-xs uppercase tracking-wide text-teal-dark font-semibold mb-2">Class format</p>
+            <p class="text-sm text-ink/70 leading-relaxed">Live 1:1 or small-group sessions, conducted online via video call. Flexible scheduling across time zones.</p>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="bg-chalk border-t border-white/10">
+    <div class="max-w-6xl mx-auto px-5 md:px-8 py-12 grid sm:grid-cols-2 md:grid-cols-4 gap-8">
+      <div class="sm:col-span-2 md:col-span-2">
+        <span class="font-display text-2xl font-semibold text-ivory">Miss Math<span class="text-teal">.</span></span>
+        <p class="text-sm text-ivory/60 mt-3 max-w-xs">Online math educator, BS Mathematics. Helping students turn confusion into confidence, one lesson at a time.</p>
+      </div>
+      <div>
+        <p class="text-xs font-semibold uppercase tracking-wide text-ivory/50 mb-3">Explore</p>
+        <ul class="space-y-2 text-sm text-ivory/70">
+          <li><a href="#about" class="hover:text-teal">About</a></li>
+          <li><a href="#reviews" class="hover:text-teal">Student Reviews</a></li>
+          <li><a href="#contact" class="hover:text-teal">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="text-xs font-semibold uppercase tracking-wide text-ivory/50 mb-3">Follow</p>
+        <div class="flex gap-3">
+          <a href="https://wa.me/000000000000" target="_blank" rel="noopener" aria-label="WhatsApp" class="social-icon"><svg viewBox="0 0 24 24"><path d="M17.6 6.32A7.85 7.85 0 0012.05 4a7.94 7.94 0 00-6.9 11.9L4 20l4.2-1.1a7.9 7.9 0 003.85 1h.01a7.94 7.94 0 007.94-7.94 7.85 7.85 0 00-2.4-5.64zm-5.55 12.2h-.01a6.6 6.6 0 01-3.36-.92l-.24-.14-2.5.65.67-2.44-.16-.25a6.6 6.6 0 01-1.01-3.51 6.6 6.6 0 0111.27-4.67 6.55 6.55 0 011.94 4.67 6.6 6.6 0 01-6.6 6.61zm3.62-4.95c-.2-.1-1.17-.58-1.35-.64-.18-.07-.31-.1-.44.1-.13.2-.5.64-.62.77-.11.13-.23.14-.42.05a5.4 5.4 0 01-1.6-.99 6 6 0 01-1.1-1.37c-.12-.2 0-.3.09-.4.09-.1.2-.23.3-.35.1-.12.13-.2.2-.33.07-.13.03-.25-.02-.35-.05-.1-.44-1.06-.6-1.45-.16-.38-.32-.33-.44-.34h-.38c-.13 0-.34.05-.52.25-.18.2-.68.66-.68 1.6 0 .95.7 1.87.79 2 .1.13 1.37 2.1 3.33 2.94.47.2.83.32 1.11.42.47.15.9.13 1.24.08.38-.06 1.17-.48 1.33-.94.17-.46.17-.86.12-.94-.05-.08-.18-.13-.38-.23z"/></svg></a>
+  <a href="https://youtube.com/@eduversemath?si=n6s6y4S3EUNLKB9A" target="_blank" rel="noopener" aria-label="YouTube" class="social-icon">
+  <svg viewBox="0 0 24 24">
+    <path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.6 15.5v-7l6.2 3.5-6.2 3.5z"/>
+  </svg>
+</a>
+         </div>
+      </div>
+    </div>
+    <div class="border-t border-white/10">
+      <p class="max-w-6xl mx-auto px-5 md:px-8 py-5 text-xs text-ivory/45">© <span data-year></span> Miss Math. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- ============ INLINE JS ============ -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+
+      /* Mobile menu toggle */
+      const menuBtn = document.getElementById('menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      const menuIconOpen = document.getElementById('icon-open');
+      const menuIconClose = document.getElementById('icon-close');
+
+      if (menuBtn && mobileMenu) {
+        menuBtn.addEventListener('click', () => {
+          mobileMenu.classList.toggle('open');
+          menuIconOpen.classList.toggle('hidden');
+          menuIconClose.classList.toggle('hidden');
+        });
+        mobileMenu.querySelectorAll('a').forEach(link => {
+          link.addEventListener('click', () => {
+            mobileMenu.classList.remove('open');
+            menuIconOpen.classList.remove('hidden');
+            menuIconClose.classList.add('hidden');
+          });
+        });
+      }
+
+      /* Sticky navbar shadow on scroll */
+      const nav = document.getElementById('site-nav');
+      if (nav) {
+        const applyNavShadow = () => {
+          nav.classList.toggle('shadow-md', window.scrollY > 8);
+        };
+        applyNavShadow();
+        window.addEventListener('scroll', applyNavShadow);
+      }
+
+      /* Active nav link tracking (one-page site) */
+      const sections = ['home','about','reviews','contact'].map(id => document.getElementById(id)).filter(Boolean);
+      const navLinks = document.querySelectorAll('.nav-link[data-section]');
+      if (sections.length && 'IntersectionObserver' in window) {
+        const navObserver = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              const id = entry.target.id;
+              navLinks.forEach(link => {
+                link.classList.toggle('active', link.dataset.section === id);
+              });
+            }
+          });
+        }, { rootMargin: '-45% 0px -50% 0px', threshold: 0 });
+        sections.forEach(sec => navObserver.observe(sec));
+      }
+
+      /* Scroll reveal */
+      const revealEls = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window && revealEls.length) {
+        const io = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              io.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.15 });
+        revealEls.forEach(el => io.observe(el));
+      } else {
+        revealEls.forEach(el => el.classList.add('is-visible'));
+      }
+
+      /* Footer year */
+      document.querySelectorAll('[data-year]').forEach(el => {
+        el.textContent = new Date().getFullYear();
+      });
+
+    });
+
+    /* Auto-write / typewriter effect for hero chalkboard */
+    (function () {
+      const el = document.getElementById('typewriter');
+      if (!el) return;
+
+      const phrases = [
+        'Making Mathematics Simple.',
+        'Algebra \u2022 Trigonometry \u2022 Calculus',
+        'Live Online Classes, Worldwide.',
+        'x\u00B2 + y\u00B2 = your next A grade.',
+        'Believe in numbers. Believe in yourself.'
+      ];
+
+      const TYPE_SPEED = 55;
+      const DELETE_SPEED = 30;
+      const HOLD_TIME = 1400;
+      const GAP_TIME = 400;
+
+      let phraseIndex = 0;
+      let charIndex = 0;
+      let deleting = false;
+
+      function tick() {
+        const current = phrases[phraseIndex];
+        if (!deleting) {
+          charIndex++;
+          el.textContent = current.slice(0, charIndex);
+          if (charIndex === current.length) {
+            deleting = true;
+            return setTimeout(tick, HOLD_TIME);
+          }
+          return setTimeout(tick, TYPE_SPEED);
+        } else {
+          charIndex--;
+          el.textContent = current.slice(0, charIndex);
+          if (charIndex === 0) {
+            deleting = false;
+            phraseIndex = (phraseIndex + 1) % phrases.length;
+            return setTimeout(tick, GAP_TIME);
+          }
+          return setTimeout(tick, DELETE_SPEED);
+        }
+      }
+      tick();
+    })();
+
+    /* Contact form: client-side validation + demo submit */
+    (function () {
+      const form = document.getElementById('contact-form');
+      if (!form) return;
+
+      const statusBox = document.getElementById('form-status');
+      const emailField = document.getElementById('field-email');
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        const name = document.getElementById('field-name').value.trim();
+        const email = emailField.value.trim();
+        const message = document.getElementById('field-message').value.trim();
+        const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+        if (!name || !email || !message) {
+          showStatus('Please fill in your name, email, and message.', 'error');
+          return;
+        }
+        if (!emailPattern.test(email)) {
+          showStatus('Please enter a valid email address.', 'error');
+          return;
+        }
+
+        showStatus('Thank you! Your message has been noted. Mi\u2019ss Math will reply to your email soon.', 'success');
+        form.reset();
+      });
+
+      function showStatus(text, type) {
+        if (!statusBox) return;
+        statusBox.textContent = text;
+        statusBox.className = 'mt-4 text-sm rounded-lg px-4 py-3 ' +
+          (type === 'success'
+            ? 'bg-teal-50 text-teal-800 border border-teal-200'
+            : 'bg-rose-50 text-rose-700 border border-rose-200');
+        statusBox.classList.remove('hidden');
+      }
+    })();
+  </script>
+</body>
+</html>
